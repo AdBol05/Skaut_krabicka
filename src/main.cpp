@@ -41,16 +41,18 @@ void update(){
   lcd.print("-----");
   lcd.setCursor(5, 1);
   lcd.print(input);
-  delay(200);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(250);
 }
 
 void setup() {
-  delay(3000);
+  //delay(3000);
   Wire.setSDA(4);
   Wire.setSCL(5);
   Wire.begin();
 
   pinMode(22, INPUT_PULLUP);
+  pinMode(LED_BUILTIN, OUTPUT);
 
   pinMode(i0, INPUT_PULLUP);
   pinMode(i1, INPUT_PULLUP);
@@ -66,6 +68,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(22), start, RISING);
   lcd.init();
   lcd.backlight();
+  digitalWrite(LED_BUILTIN, HIGH);
   //lcd.setCursor(0, 0);
   //lcd.print("startup");
   /*Serial.begin(9600);
@@ -151,8 +154,14 @@ void loop() {
       lcd.print(minutes);
 
       lcd.setCursor(7, 0);
-      if(sec % 2 == 0){lcd.print(':');}
-      else{lcd.print(' ');}
+      if(sec % 2 == 0){
+        lcd.print(':');
+        digitalWrite(LED_BUILTIN, HIGH);
+      }
+      else{
+        lcd.print(' ');
+        digitalWrite(LED_BUILTIN, LOW);
+      }
 
       lcd.setCursor(8, 0);
       lcd.print(seconds);
@@ -182,6 +191,7 @@ void loop() {
   lcd.setCursor(0, 1);
   lcd.print('!');
   lcd.setCursor(15, 1);
-  lcd.print('!');    
+  lcd.print('!');
+  delay(100);
 }
 }
